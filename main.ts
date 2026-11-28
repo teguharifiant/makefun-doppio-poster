@@ -10,7 +10,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const out = join(root, "output");
+// The grader runs this on a read-only /bot with a writable $MAKEFUN_OUTPUT_DIR,
+// so write there when it is set; locally fall back to ./output.
+const out = process.env.MAKEFUN_OUTPUT_DIR || join(root, "output");
 mkdirSync(out, { recursive: true });
 
 for (const name of ["POST.json", "poster.png"]) {
